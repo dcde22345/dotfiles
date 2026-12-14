@@ -1,6 +1,6 @@
 ---
 name: remove-ai-writing
-description: Scan academic writing (LaTeX or plain text) for AI-generated patterns — redundant recaps, mechanical transitions, hollow connectives — and remove them surgically. Designed for Chinese-language academic theses but applies broadly.
+description: Scan academic writing (LaTeX or plain text) for AI-generated patterns — redundant recaps, mechanical transitions, hollow connectives, paragraph fragmentation — and remove them surgically. Designed for Chinese-language academic theses but applies broadly.
 ---
 
 # 去除論文寫作 AI 味 Skill
@@ -12,6 +12,7 @@ Trigger when user:
 - Asks to make writing sound more natural or academic
 - Wants to clean up thesis / report prose
 - Uses phrases like "remove AI writing patterns", "make it sound human"
+- Says paragraphs are too fragmented, or asks that an abstract / summary not be split into too many paragraphs
 
 ---
 
@@ -79,7 +80,7 @@ A finding hedges in both directions at once: "表現不佳可能是因為 X；�
 ### Pattern 10 — 過度分段（Over-Segmentation / Paragraph Fragmentation）
 AI drafts tend to break prose into many short paragraphs — often one or two sentences each — giving every minor point its own block. The result is a staccato rhythm where no paragraph develops a complete idea, and the logical links between consecutive points get lost: the reader has to reconstruct why one block follows the next. In LaTeX this shows up as a blank line inserted between sentences that actually belong to the same argument. This is distinct from the inverse problem (uniformly long paragraphs); here the failure is fragmentation.
 
-**Fix**: Merge fragments that serve the same claim into one paragraph built around a topic sentence plus its supporting and qualifying sentences. A paragraph should carry one complete point with its evidence, not a single orphan sentence. Start a new paragraph only when the topic genuinely shifts. Watch especially for a finding sentence, its evidence, and its implication being split across three separate blocks when they form one argument.
+**Fix**: Merge fragments that serve the same claim into one paragraph built around a topic sentence plus its supporting and qualifying sentences. A paragraph should carry one complete point with its evidence, not a single orphan sentence. Start a new paragraph only when the topic genuinely shifts. Watch especially for a finding sentence, its evidence, and its implication being split across three separate blocks when they form one argument. For abstracts and short summaries, prefer one or two substantive paragraphs unless the required format says otherwise; do not split background, method, results, and implication into separate short blocks when they can form a continuous abstract.
 
 ---
 
@@ -102,7 +103,8 @@ When asked to scan a file or passage:
 ## Editing Principles
 
 - **Delete, don't rewrite** — replacing one AI sentence with another AI sentence gains nothing. If a sentence is redundant, remove it.
-- **Surgical, not structural** — do not reorganize paragraphs or add new content. Only remove or minimally rephrase.
+- **Surgical, not structural** — do not reorganize the argument order or add new content. Only remove or minimally rephrase. For Pattern 10, merging adjacent paragraph fragments is allowed when they belong to the same claim.
+- **Avoid over-fragmentation** — do not create many short paragraphs as a default cleanup style. In abstracts and compact summaries, aim for one or two body paragraphs unless the user or required format asks otherwise.
 - **One pass per file** — scan the whole file, list all issues, then apply all edits. Do not loop back and invent new issues.
 - **Preserve technical content** — never delete or simplify quantitative claims, model equations, or citations.
 - **LaTeX safety** — when editing `.tex` files, do not touch `\begin`, `\end`, `\label`, `\ref`, `\cite`, `\footnote`, or equation environments. Only edit prose in paragraph blocks.
